@@ -1,0 +1,248 @@
+==============================================================================
+SECUREVPN PRO — TROUBLESHOOTING GUIDE
+Application Version: 6.4.0  |  Last Updated: January 2025
+==============================================================================
+
+1. PRODUCT OVERVIEW
+-------------------
+SecureVPN Pro is TechCorp's premium virtual private network (VPN) application
+designed for individuals and businesses. It provides military-grade encryption,
+anonymous browsing, and access to geo-restricted content with servers in 95+
+countries. SecureVPN Pro supports Windows, macOS, Linux, iOS, Android, and
+router-level configurations.
+
+Key Features:
+- AES-256-GCM encryption with Perfect Forward Secrecy
+- WireGuard, OpenVPN (UDP/TCP), and IKEv2/IPSec protocols
+- Kill switch to prevent data leaks if VPN connection drops
+- Split tunneling to route select apps through VPN
+- No-logs policy, independently audited
+- Ad blocker and malware protection (CyberShield feature)
+- Up to 10 simultaneous device connections
+- 24/7 live chat support for all subscribers
+- Price: $9.99/month or $79.99/year
+
+
+2. INSTALLATION ISSUES
+-----------------------
+Issue: Installer fails on Windows.
+Solution:
+  1. Ensure you have Windows 10 version 1903 or later.
+  2. Run the installer as Administrator (right-click > Run as administrator).
+  3. Temporarily disable antivirus/firewall during installation.
+  4. Download the latest installer from securevpn.techcorp.com/download.
+  5. If using corporate PC, check with IT if VPN installations are blocked.
+  6. Clear the temp folder: press Win+R, type %temp%, delete all files.
+  7. Retry installation. If still failing, install from command line:
+     securevpn-setup.exe /silent /log install.log
+
+Issue: Installer fails on macOS.
+Solution:
+  1. Ensure you're running macOS 12 (Monterey) or later.
+  2. Allow the app in System Preferences > Security & Privacy > General.
+  3. If blocked, open Terminal and run: sudo spctl --master-disable
+  4. Restart your Mac and retry the installation.
+  5. Ensure you have sufficient disk space (minimum 200 MB required).
+
+Issue: Installer fails on Linux.
+Solution:
+  1. Supported distributions: Ubuntu 20.04+, Fedora 36+, Debian 11+, Arch Linux.
+  2. Install dependencies: sudo apt install wireguard-tools openresolv
+  3. Download the .deb or .rpm package from our website.
+  4. Install via terminal: sudo dpkg -i securevpn-pro.deb (Debian/Ubuntu)
+     or sudo rpm -i securevpn-pro.rpm (Fedora)
+  5. Fix dependency issues: sudo apt --fix-broken install
+
+
+3. CONNECTION ISSUES
+---------------------
+Issue: VPN won't connect (stuck on "Connecting...").
+Solution:
+  1. Check your internet connection without VPN enabled.
+  2. Try a different VPN server (preferably geographically closer).
+  3. Switch VPN protocol: Settings > Protocol > try WireGuard first, then OpenVPN UDP.
+  4. Disable IPv6 in your OS network settings.
+  5. Flush DNS cache:
+     - Windows: ipconfig /flushdns
+     - macOS: sudo dscacheutil -flushcache
+     - Linux: sudo systemd-resolve --flush-caches
+  6. Check if port 443 (TCP) and port 51820 (UDP) are not blocked by your network.
+  7. Try using the "Obfuscated" connection mode (Settings > Advanced > Obfuscation).
+  8. Restart the SecureVPN service:
+     - Windows: Services > SecureVPN Service > Restart
+     - macOS/Linux: sudo systemctl restart securevpn
+
+Issue: VPN connects but no internet access.
+Solution:
+  1. Disable and re-enable the kill switch (Settings > Kill Switch).
+  2. Change DNS settings to use TechCorp DNS (10.8.8.8) or Google DNS (8.8.8.8):
+     Settings > Advanced > Custom DNS.
+  3. Disable split tunneling temporarily to rule it out.
+  4. Check for IP/DNS conflicts: run the built-in diagnostic tool
+     (Help > Run Diagnostics).
+  5. Try connecting to a different server.
+  6. Restart your network adapter:
+     - Windows: ncpa.cpl > right-click adapter > Disable, then Enable
+     - macOS: Turn WiFi off and on
+     - Linux: sudo nmcli networking off && sudo nmcli networking on
+
+Issue: Frequent disconnections.
+Solution:
+  1. Switch to WireGuard protocol, which handles network changes better.
+  2. Enable "Auto-Reconnect" (Settings > Connection > Auto-Reconnect).
+  3. If on WiFi, try connecting via Ethernet for stability.
+  4. Reduce MTU size: Settings > Advanced > MTU > set to 1280.
+  5. Disable battery optimization for SecureVPN (mobile devices).
+  6. Update your network adapter drivers (Windows).
+  7. Check for interference from other VPN apps or security software.
+  8. If on a corporate network, the firewall may be dropping VPN packets.
+     Try using TCP port 443 (Settings > Protocol > OpenVPN TCP > Port 443).
+
+
+4. PERFORMANCE ISSUES
+---------------------
+Issue: VPN speeds are slow.
+Solution:
+  1. Connect to the nearest server to minimize latency.
+  2. Use WireGuard protocol (fastest available).
+  3. If using OpenVPN, switch from TCP to UDP for better speed.
+  4. Disable CyberShield (ad blocker) temporarily to test.
+  5. Close bandwidth-heavy applications.
+  6. Run a speed test (Help > Speed Test) to compare with/without VPN.
+  7. Expected speed reduction with VPN: 10-20% on WireGuard, 20-40% on OpenVPN.
+  8. If speeds are significantly lower, try a different server.
+  9. Contact your ISP if base speeds (without VPN) are unusually slow.
+
+Issue: High latency / ping during gaming.
+Solution:
+  1. Use WireGuard protocol for lowest latency.
+  2. Connect to the server closest to the game server (not your location).
+  3. Enable split tunneling: route only the game through VPN.
+  4. Disable CyberShield and other optional features.
+  5. Use a wired Ethernet connection instead of WiFi.
+
+Issue: Streaming services not working through VPN.
+Solution:
+  1. Try connecting to a different server in the same country.
+  2. Use servers labeled "Streaming Optimized" in the server list.
+  3. Clear your browser cache and cookies.
+  4. Disable location services on your device temporarily.
+  5. Try using a different browser or the streaming service's native app.
+  6. Enable obfuscation mode if the streaming service actively blocks VPNs.
+
+
+5. FEATURE-SPECIFIC ISSUES
+---------------------------
+Issue: Kill switch not working.
+Solution:
+  1. Ensure kill switch is enabled: Settings > Kill Switch > toggle on.
+  2. On Windows, run SecureVPN as Administrator.
+  3. On macOS, grant SecureVPN network extension permissions:
+     System Preferences > Security > Privacy > Network Extensions.
+  4. Restart the application after enabling the kill switch.
+  5. Test by disconnecting your VPN and checking if internet access is blocked.
+
+Issue: Split tunneling not routing apps correctly.
+Solution:
+  1. Ensure split tunneling is enabled: Settings > Split Tunneling > toggle on.
+  2. Restart the applications you've added to the split tunnel list.
+  3. On Windows, ensure you've selected the correct executable path.
+  4. Some apps use multiple processes; add all relevant executables.
+  5. Split tunneling is not available on iOS due to platform restrictions.
+
+Issue: CyberShield (ad blocker) not blocking ads.
+Solution:
+  1. Ensure CyberShield is enabled: Settings > CyberShield > toggle on.
+  2. CyberShield works at the DNS level and may not block all in-app ads.
+  3. For comprehensive ad blocking, use CyberShield alongside a browser extension.
+  4. Whitelist sites that break when CyberShield is active:
+     Settings > CyberShield > Whitelist > add domain.
+  5. Update the CyberShield blocklist: Settings > CyberShield > Update Lists.
+
+
+6. ACCOUNT AND BILLING ISSUES
+-------------------------------
+Issue: Can't log in to SecureVPN.
+Solution:
+  1. Verify your email and password at securevpn.techcorp.com/login.
+  2. Use "Forgot Password" to reset your password via email.
+  3. Check if your subscription has expired (you'll receive an email notification).
+  4. Ensure you're not exceeding the 10-device connection limit.
+  5. Try logging in via a different device or the web dashboard.
+  6. If using 2FA, ensure your authenticator app time is synchronized.
+
+Issue: Subscription not recognized after payment.
+Solution:
+  1. Wait 5 minutes for payment processing to complete.
+  2. Log out and log back in to refresh your subscription status.
+  3. Check your email for a payment confirmation from TechCorp.
+  4. Verify the payment in your bank/PayPal account.
+  5. Contact billing support with your transaction ID: billing@techcorp.com.
+
+Issue: How to cancel my subscription.
+Solution:
+  1. Log in to securevpn.techcorp.com/account.
+  2. Go to Subscription > Manage > Cancel Subscription.
+  3. Select a reason for cancellation (optional).
+  4. Confirm cancellation. You'll retain access until the end of the billing period.
+  5. If you subscribed via App Store or Google Play, cancel through those platforms.
+
+
+7. MOBILE-SPECIFIC ISSUES
+--------------------------
+Issue: VPN disconnects when phone screen locks (Android).
+Solution:
+  1. Disable battery optimization for SecureVPN:
+     Settings > Apps > SecureVPN > Battery > Unrestricted.
+  2. On Samsung devices, also exclude from "Sleeping apps."
+  3. Enable "Always-on VPN": Android Settings > Network > VPN > SecureVPN > Always-on.
+  4. Disable data saver mode.
+
+Issue: VPN disconnects when phone screen locks (iOS).
+Solution:
+  1. Enable "Connect on Demand": SecureVPN app > Settings > Connect on Demand.
+  2. Ensure background app refresh is enabled for SecureVPN.
+  3. IKEv2 protocol handles iOS sleep mode better than WireGuard.
+  4. Update SecureVPN to the latest version from the App Store.
+
+Issue: High battery drain while using VPN (mobile).
+Solution:
+  1. Use WireGuard protocol (most battery-efficient).
+  2. Use split tunneling to only route necessary apps through VPN.
+  3. Disable CyberShield when not needed.
+  4. Connect to the nearest server to reduce connection overhead.
+  5. Expected battery impact: 5-15% additional drain with VPN active.
+
+
+8. ADVANCED TROUBLESHOOTING
+----------------------------
+Collecting Diagnostic Logs:
+  1. Open SecureVPN > Help > Diagnostic Report.
+  2. Click "Generate Report" to collect system and app logs.
+  3. The report is saved to your Downloads folder.
+  4. Attach this report when contacting support for faster resolution.
+
+Manual Configuration (Advanced Users):
+  - WireGuard config files: securevpn.techcorp.com/account/configs
+  - OpenVPN config files: securevpn.techcorp.com/account/configs
+  - Import configs into third-party clients if the native app has issues.
+
+Firewall and Port Requirements:
+  - WireGuard: UDP port 51820
+  - OpenVPN UDP: UDP port 1194
+  - OpenVPN TCP: TCP port 443
+  - IKEv2: UDP ports 500 and 4500
+  - Ensure these ports are open on your network firewall.
+
+
+9. CONTACT SUPPORT
+-------------------
+- In-app: Help > Contact Support (opens live chat)
+- Email: vpnsupport@techcorp.com
+- Phone: 1-800-TECHCORP (1-800-832-4267)
+- Live Chat: securevpn.techcorp.com/support (24/7)
+- Community Forum: community.techcorp.com/securevpn
+- Response Times:
+  - Live Chat: Immediate
+  - Email: Within 4 hours
+  - Phone: Average wait time 3 minutes

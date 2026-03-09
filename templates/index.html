@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hextech Command Center — Advanced LangChain Applications</title>
+    <meta name="description" content="AI-powered Customer Support and Research Assistant with League of Legends Hextech theme">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ═══════════════════════ RESET & VARIABLES ═══════════════════ */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg-dark:       #010A13;
+            --bg-navy:       #0A1428;
+            --bg-panel:      #0E1E2E;
+            --bg-card:       #0A323C;
+            --gold:          #C89B3C;
+            --gold-light:    #F0E6D2;
+            --gold-bright:   #D4A63E;
+            --gold-dim:      #785A28;
+            --teal:          #0AC8B9;
+            --teal-dark:     #005A82;
+            --blue:          #0397AB;
+            --blue-deep:     #091428;
+            --border:        #1E3A4C;
+            --border-gold:   #785A28;
+            --text:          #A09B8C;
+            --text-light:    #F0E6D2;
+            --red:           #E84057;
+            --green:         #0AC862;
+            --shadow-gold:   rgba(200,155,60,0.3);
+            --shadow-teal:   rgba(10,200,185,0.2);
+        }
+
+        body {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* ═══════════════════════ LAYOUT ═══════════════════════════════ */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        /* ═══════════════════════ HEADER BANNER ══════════════════════ */
+        .lol-header {
+            background: linear-gradient(135deg, #091428 0%, #0A1E32 40%, #0A323C 100%);
+            border: 1px solid var(--border-gold);
+            border-bottom: 2px solid var(--gold);
+            padding: 2rem 2.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+        .lol-header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(10,200,185,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 50%, rgba(200,155,60,0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .lol-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 10%; right: 10%; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+        .lol-header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            text-shadow: 0 0 30px rgba(200,155,60,0.4), 0 2px 6px rgba(0,0,0,0.6);
+            position: relative;
+        }
+        .lol-header .subtitle {
+            font-family: 'Inter', sans-serif;
+            color: var(--gold-light);
+            font-size: 1rem;
+            font-weight: 500;
+            margin-top: 0.4rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            position: relative;
+        }
+        .lol-header .desc {
+            color: var(--text);
+            font-size: 0.88rem;
+            margin-top: 0.3rem;
+            position: relative;
+        }
+
+        /* ═══════════════════════ TAB NAVIGATION ═════════════════════ */
+        .tab-nav {
+            display: flex;
+            background: var(--bg-navy);
+            border: 1px solid var(--border);
+            border-bottom: 2px solid var(--border-gold);
+            overflow: hidden;
+        }
+        .tab-btn {
+            flex: 1;
+            font-family: 'Cinzel', serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--text);
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            padding: 1rem 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .tab-btn:hover {
+            color: var(--gold-light);
+            background: rgba(200,155,60,0.06);
+        }
+        .tab-btn.active {
+            color: var(--gold);
+            border-bottom-color: var(--gold);
+            background: rgba(200,155,60,0.08);
+            text-shadow: 0 0 10px rgba(200,155,60,0.3);
+        }
+        .tab-btn .tab-icon {
+            font-size: 1.1rem;
+            margin-right: 0.5rem;
+        }
+
+        /* ═══════════════════════ TAB CONTENT ═════════════════════════ */
+        .tab-content {
+            display: none;
+            background: var(--bg-navy);
+            border: 1px solid var(--border);
+            border-top: none;
+            padding: 1.5rem;
+            animation: fadeIn 0.3s ease;
+        }
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ═══════════════════════ PANEL HEADER ════════════════════════ */
+        .panel-header {
+            background: linear-gradient(135deg, #091428 0%, #0A323C 60%, #0A1E32 100%);
+            border: 1px solid var(--border-gold);
+            border-left: 3px solid var(--gold);
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 1.25rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .panel-header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 30% 0%, rgba(10,200,185,0.06) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        .panel-header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            text-shadow: 0 0 15px rgba(200,155,60,0.3);
+            position: relative;
+        }
+        .panel-header p {
+            color: var(--text);
+            font-size: 0.85rem;
+            margin-top: 0.2rem;
+            position: relative;
+        }
+
+        /* ═══════════════════════ LAYOUT GRID ═════════════════════════ */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 1.25rem;
+        }
+        @media (max-width: 900px) {
+            .two-col { grid-template-columns: 1fr; }
+        }
+
+        /* ═══════════════════════ SIDEBAR CARDS ═══════════════════════ */
+        .sidebar-card {
+            background: linear-gradient(180deg, #0E1E2E 0%, #0A1428 100%);
+            border: 1px solid var(--border);
+            border-top: 2px solid var(--gold);
+            padding: 1.1rem;
+            margin-bottom: 0.75rem;
+        }
+        .sidebar-card h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-light);
+            font-size: 0.88rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 0.6rem;
+        }
+        .sidebar-card p {
+            color: var(--text);
+            font-size: 0.82rem;
+            line-height: 1.5;
+        }
+
+        /* ═══════════════════════ QUICK BUTTONS ═══════════════════════ */
+        .quick-btn {
+            width: 100%;
+            text-align: left;
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--teal);
+            color: var(--text-light);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.82rem;
+            padding: 0.55rem 0.8rem;
+            margin-bottom: 0.4rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .quick-btn:hover {
+            border-color: var(--gold);
+            border-left-color: var(--gold);
+            background: rgba(200,155,60,0.08);
+            color: var(--gold-light);
+            transform: translateX(4px);
+            box-shadow: 0 0 12px rgba(200,155,60,0.15);
+        }
+
+        /* ═══════════════════════ CHAT AREA ═══════════════════════════ */
+        .chat-box {
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            height: 460px;
+            overflow-y: auto;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            box-shadow: inset 0 2px 12px rgba(0,0,0,0.4);
+        }
+        .chat-msg {
+            display: flex;
+            margin-bottom: 0.85rem;
+            gap: 0.75rem;
+            animation: msgIn 0.3s ease;
+        }
+        @keyframes msgIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .chat-msg.user { flex-direction: row-reverse; }
+        .chat-avatar {
+            width: 36px; height: 36px;
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+            border: 1px solid var(--border);
+        }
+        .chat-msg.user .chat-avatar {
+            background: linear-gradient(135deg, var(--teal-dark), var(--teal));
+            border-color: var(--teal);
+        }
+        .chat-msg.assistant .chat-avatar {
+            background: linear-gradient(135deg, var(--gold-dim), var(--gold));
+            border-color: var(--gold);
+        }
+        .chat-bubble {
+            max-width: 75%;
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--border);
+            font-size: 0.88rem;
+            line-height: 1.55;
+        }
+        .chat-msg.user .chat-bubble {
+            background: rgba(10,200,185,0.08);
+            border-color: var(--teal-dark);
+            color: var(--text-light);
+        }
+        .chat-msg.assistant .chat-bubble {
+            background: var(--bg-panel);
+            border-color: var(--border-gold);
+            color: var(--text-light);
+        }
+        .chat-bubble strong { color: var(--gold-light); }
+        .chat-bubble hr {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 0.6rem 0;
+        }
+
+        /* ═══════════════════════ INPUT ROW ═══════════════════════════ */
+        .input-row {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .chat-input {
+            flex: 1;
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            color: var(--text-light);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            padding: 0.7rem 1rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+        .chat-input:focus {
+            border-color: var(--teal);
+            box-shadow: 0 0 8px rgba(10,200,185,0.2);
+        }
+        .chat-input::placeholder { color: #5A6B7A; }
+
+        /* ═══════════════════════ BUTTONS ═════════════════════════════ */
+        .btn-gold {
+            background: linear-gradient(135deg, #785A28 0%, #C89B3C 50%, #785A28 100%);
+            border: 1px solid var(--gold);
+            color: var(--bg-dark);
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 0.7rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 2px 8px rgba(200,155,60,0.2);
+            white-space: nowrap;
+        }
+        .btn-gold:hover {
+            background: linear-gradient(135deg, #C89B3C 0%, #F0E6D2 50%, #C89B3C 100%);
+            box-shadow: 0 0 20px rgba(200,155,60,0.4), 0 4px 16px rgba(200,155,60,0.3);
+            transform: translateY(-1px);
+        }
+        .btn-gold:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            color: var(--text-light);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.82rem;
+            padding: 0.55rem 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn-secondary:hover {
+            border-color: var(--teal);
+            color: var(--teal);
+            box-shadow: 0 0 8px rgba(10,200,185,0.15);
+        }
+
+        .action-row {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        /* ═══════════ STATUS BAR ══════════════════════════════════════ */
+        .status-bar {
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--green);
+            padding: 0.55rem 0.85rem;
+            font-size: 0.82rem;
+            color: var(--green);
+            margin-top: 0.5rem;
+            min-height: 2rem;
+            transition: all 0.3s ease;
+        }
+        .status-bar.error {
+            border-left-color: var(--red);
+            color: var(--red);
+        }
+        .status-bar.loading {
+            border-left-color: var(--teal);
+            color: var(--teal);
+        }
+
+        /* ═══════════════════════ RESEARCH TAB ═══════════════════════ */
+        .research-input {
+            width: 100%;
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            color: var(--text-light);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            padding: 0.8rem 1rem;
+            outline: none;
+            resize: vertical;
+            min-height: 60px;
+            transition: border-color 0.2s ease;
+        }
+        .research-input:focus {
+            border-color: var(--teal);
+            box-shadow: 0 0 8px rgba(10,200,185,0.2);
+        }
+
+        .config-row {
+            display: flex;
+            gap: 1rem;
+            margin: 0.75rem 0;
+            flex-wrap: wrap;
+        }
+        .config-group {
+            flex: 1;
+            min-width: 180px;
+        }
+        .config-group label {
+            display: block;
+            color: var(--text);
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            margin-bottom: 0.3rem;
+            text-transform: uppercase;
+        }
+        .config-group select,
+        .config-group input[type="range"] {
+            width: 100%;
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            color: var(--text-light);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            padding: 0.45rem 0.6rem;
+            outline: none;
+        }
+        .config-group select:focus {
+            border-color: var(--teal);
+        }
+        .config-group input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            background: var(--border);
+            outline: none;
+            border: none;
+            padding: 0;
+            margin-top: 0.4rem;
+            cursor: pointer;
+        }
+        .config-group input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px; height: 16px;
+            background: var(--gold);
+            border: 2px solid var(--gold-bright);
+            cursor: pointer;
+        }
+        .range-value {
+            color: var(--teal);
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-left: 0.3rem;
+        }
+
+        /* ═══════════════════ REPORT OUTPUT ═══════════════════════════ */
+        .report-area {
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            margin-top: 0.75rem;
+            min-height: 300px;
+            max-height: 600px;
+            overflow-y: auto;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.3);
+            font-size: 0.9rem;
+            line-height: 1.65;
+        }
+        .report-area h1, .report-area h2, .report-area h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            margin: 1rem 0 0.5rem 0;
+        }
+        .report-area h1 { font-size: 1.4rem; border-bottom: 1px solid var(--border-gold); padding-bottom: 0.4rem; }
+        .report-area h2 { font-size: 1.15rem; }
+        .report-area h3 { font-size: 1rem; color: var(--gold-light); }
+        .report-area p { margin: 0.5rem 0; }
+        .report-area strong { color: var(--gold-light); }
+        .report-area a { color: var(--teal); }
+        .report-area hr { border: none; border-top: 1px solid var(--border); margin: 1rem 0; }
+        .report-area blockquote {
+            border-left: 3px solid var(--gold);
+            padding-left: 1rem;
+            margin: 0.5rem 0;
+            color: var(--text);
+            font-style: italic;
+        }
+        .report-area ul, .report-area ol { padding-left: 1.5rem; margin: 0.5rem 0; }
+        .report-area li { margin: 0.3rem 0; }
+        .report-area code {
+            background: rgba(10,200,185,0.1);
+            padding: 0.15rem 0.4rem;
+            font-size: 0.85rem;
+            color: var(--teal);
+        }
+        .report-placeholder {
+            color: var(--text);
+            text-align: center;
+            padding: 3rem 1rem;
+            font-style: italic;
+        }
+
+        /* ═══════════════════ LOADING SPINNER ════════════════════════ */
+        .spinner {
+            display: inline-block;
+            width: 14px; height: 14px;
+            border: 2px solid var(--border);
+            border-top-color: var(--gold);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-right: 0.4rem;
+            vertical-align: middle;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ═══════════════════ FOOTER ═════════════════════════════════ */
+        .lol-footer {
+            text-align: center;
+            padding: 1rem;
+            margin-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            position: relative;
+        }
+        .lol-footer::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 20%; right: 20%; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+        .lol-footer p {
+            color: var(--text);
+            font-size: 0.78rem;
+            letter-spacing: 0.03em;
+        }
+        .lol-footer .tech { color: var(--teal); }
+
+        /* ═══════════════════ SCROLLBAR ═══════════════════════════════ */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- ══════════════ HEADER ══════════════ -->
+    <header class="lol-header">
+        <h1>⚔️ Hextech Command Center ⚔️</h1>
+        <div class="subtitle">Advanced LangChain Applications</div>
+        <div class="desc">Enterprise Customer Support · Academic Research Assistant</div>
+    </header>
+
+    <!-- ══════════════ TABS ══════════════ -->
+    <nav class="tab-nav">
+        <button class="tab-btn active" onclick="switchTab('support')">
+            <span class="tab-icon">🛡️</span> Customer Support
+        </button>
+        <button class="tab-btn" onclick="switchTab('research')">
+            <span class="tab-icon">🎓</span> Research Assistant
+        </button>
+    </nav>
+
+    <!-- ══════════════ TAB 1: CUSTOMER SUPPORT ══════════════ -->
+    <div id="tab-support" class="tab-content active">
+        <div class="panel-header">
+            <h2>🛡️ TechCorp Customer Support</h2>
+            <p>AI-powered support for SmartHome Hub Pro · CloudSync Storage · SecureVPN Pro</p>
+        </div>
+
+        <div class="two-col">
+            <div>
+                <div class="chat-box" id="chat-box">
+                    <div class="chat-msg assistant">
+                        <div class="chat-avatar">⚔️</div>
+                        <div class="chat-bubble">
+                            Welcome, Summoner! I'm your <strong>TechCorp Support Agent</strong>. 
+                            Ask me about our products, check order statuses, or get technical help. 
+                            How can I assist you today?
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-row">
+                    <input type="text" class="chat-input" id="chat-input"
+                           placeholder="Type your question here …"
+                           onkeydown="if(event.key==='Enter') sendChat()">
+                    <button class="btn-gold" id="send-btn" onclick="sendChat()">Send ➤</button>
+                </div>
+
+                <div class="action-row">
+                    <button class="btn-secondary" onclick="resetChat()">🗑️ New Conversation</button>
+                </div>
+
+                <div class="status-bar" id="support-status">✅ System ready — type a message to begin.</div>
+            </div>
+
+            <div>
+                <div class="sidebar-card">
+                    <h3>💡 Quick Actions</h3>
+                    <p>Click any example to send it instantly.</p>
+                </div>
+
+                <button class="quick-btn" onclick="sendQuick('My SmartHome Hub won\'t connect to WiFi')">My SmartHome Hub won't connect to WiFi</button>
+                <button class="quick-btn" onclick="sendQuick('Check order ORD-2024-001')">Check order ORD-2024-001</button>
+                <button class="quick-btn" onclick="sendQuick('What are the specs of SmartHome Hub Pro?')">What are the specs of SmartHome Hub Pro?</button>
+                <button class="quick-btn" onclick="sendQuick('How do I cancel my CloudSync subscription?')">How do I cancel my CloudSync subscription?</button>
+                <button class="quick-btn" onclick="sendQuick('SecureVPN keeps disconnecting on my laptop')">SecureVPN keeps disconnecting on my laptop</button>
+                <button class="quick-btn" onclick="sendQuick('I need to speak with a human agent')">I need to speak with a human agent</button>
+                <button class="quick-btn" onclick="sendQuick('How much storage does CloudSync offer?')">How much storage does CloudSync offer?</button>
+
+                <div class="sidebar-card" style="margin-top: 0.75rem;">
+                    <h3>ℹ️ About</h3>
+                    <p>
+                        Powered by LangChain + Groq.<br>
+                        Knowledge bases are loaded from local .txt files
+                        and indexed with FAISS vector stores.<br><br>
+                        <strong>Products:</strong> SmartHome Hub Pro,
+                        CloudSync Storage, SecureVPN Pro
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════ TAB 2: RESEARCH ASSISTANT ══════════════ -->
+    <div id="tab-research" class="tab-content">
+        <div class="panel-header">
+            <h2>🎓 Academic Research Assistant</h2>
+            <p>Multi-source research synthesis · ArXiv · Wikipedia · DuckDuckGo</p>
+        </div>
+
+        <div class="two-col">
+            <div>
+                <textarea class="research-input" id="research-input"
+                          placeholder="Enter your research topic or question…"
+                          rows="2"></textarea>
+
+                <div class="config-row">
+                    <div class="config-group">
+                        <label>Relevance Threshold <span class="range-value" id="rel-val">0.30</span></label>
+                        <input type="range" id="relevance-slider" min="0.1" max="0.9" step="0.05" value="0.3"
+                               oninput="document.getElementById('rel-val').textContent=parseFloat(this.value).toFixed(2)">
+                    </div>
+                    <div class="config-group">
+                        <label>Synthesis Method</label>
+                        <select id="method-select">
+                            <option value="map_reduce">Map-Reduce</option>
+                            <option value="refine">Refine</option>
+                        </select>
+                    </div>
+                    <div class="config-group">
+                        <label>Output Format</label>
+                        <select id="format-select">
+                            <option value="markdown">Markdown</option>
+                            <option value="json">JSON</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="btn-gold" id="research-btn" onclick="runResearch()" style="width:100%;">
+                    🔍  Start Research
+                </button>
+
+                <div class="status-bar" id="research-status">✅ Ready — enter a topic and click Start Research.</div>
+
+                <div class="report-area" id="report-output">
+                    <div class="report-placeholder">
+                        ✦ Your research report will appear here after synthesis is complete. ✦
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="sidebar-card">
+                    <h3>💡 Example Queries</h3>
+                    <p>Click any example to fill the query box.</p>
+                </div>
+
+                <button class="quick-btn" onclick="fillResearch('Transformer architectures in natural language processing')">Transformer architectures in NLP</button>
+                <button class="quick-btn" onclick="fillResearch('CRISPR gene editing applications in medicine')">CRISPR gene editing in medicine</button>
+                <button class="quick-btn" onclick="fillResearch('Quantum computing error correction methods')">Quantum computing error correction</button>
+                <button class="quick-btn" onclick="fillResearch('Climate change impact on marine biodiversity')">Climate change & marine biodiversity</button>
+                <button class="quick-btn" onclick="fillResearch('Large language model alignment techniques')">LLM alignment techniques</button>
+                <button class="quick-btn" onclick="fillResearch('Reinforcement learning for robotics control')">RL for robotics control</button>
+
+                <div class="sidebar-card" style="margin-top: 0.75rem;">
+                    <h3>ℹ️ How It Works</h3>
+                    <p>
+                        1. Enter a research topic.<br>
+                        2. The assistant searches ArXiv, Wikipedia, and DuckDuckGo.<br>
+                        3. Results are filtered by cosine-similarity relevance.<br>
+                        4. Relevant sources are synthesised via Map-Reduce or Refine.<br>
+                        5. A structured academic report is generated with citations.
+                    </p>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>⚙️ Configuration Tips</h3>
+                    <p>
+                        <strong>Relevance Threshold:</strong> Lower → more sources (broader).
+                        Higher → fewer, more focused sources.<br><br>
+                        <strong>Map-Reduce:</strong> Best for broad topics with many sources.<br>
+                        <strong>Refine:</strong> Better for focused queries where incremental merging makes sense.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════ FOOTER ══════════════ -->
+    <footer class="lol-footer">
+        <p>Powered by <span class="tech">LangChain</span> ·
+           <span class="tech">Groq</span> ·
+           <span class="tech">FAISS</span> ·
+           <span class="tech">Flask</span></p>
+        <p style="margin-top:4px; font-size:0.72rem;">Lab Work 4 — Advanced LangChain Applications</p>
+    </footer>
+</div>
+
+<!-- ═══════════════════════ JAVASCRIPT ═══════════════════════════ -->
+<script>
+// ── Tab Switching ────────────────────────────────────────
+function switchTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+    document.getElementById('tab-' + tab).classList.add('active');
+    event.currentTarget.classList.add('active');
+}
+
+// ── Chat (Customer Support) ──────────────────────────────
+function appendMsg(role, text) {
+    const box = document.getElementById('chat-box');
+    const icon = role === 'user' ? '👤' : '⚔️';
+    const div = document.createElement('div');
+    div.className = 'chat-msg ' + role;
+
+    // Convert simple markdown-like formatting
+    let html = text
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/`(.*?)`/g, '<code>$1</code>')
+        .replace(/---/g, '<hr>')
+        .replace(/\n/g, '<br>');
+
+    div.innerHTML =
+        '<div class="chat-avatar">' + icon + '</div>' +
+        '<div class="chat-bubble">' + html + '</div>';
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+}
+
+function setStatus(id, msg, type) {
+    const el = document.getElementById(id);
+    el.className = 'status-bar' + (type ? ' ' + type : '');
+    el.innerHTML = msg;
+}
+
+async function sendChat() {
+    const input = document.getElementById('chat-input');
+    const msg = input.value.trim();
+    if (!msg) return;
+
+    input.value = '';
+    appendMsg('user', msg);
+    setStatus('support-status', '<span class="spinner"></span> Processing your request…', 'loading');
+    document.getElementById('send-btn').disabled = true;
+
+    try {
+        const res = await fetch('/api/support/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: msg }),
+        });
+        const data = await res.json();
+
+        if (data.error) {
+            setStatus('support-status', '❌ ' + data.error, 'error');
+            appendMsg('assistant', '⚠️ Something went wrong: ' + data.error);
+        } else {
+            appendMsg('assistant', data.response);
+            const conf = Math.round((data.metadata?.confidence || 0) * 100);
+            setStatus('support-status',
+                '✅ Response received — Category: ' + (data.metadata?.category || 'N/A') +
+                ' · Confidence: ' + conf + '%');
+        }
+    } catch (e) {
+        setStatus('support-status', '❌ Network error: ' + e.message, 'error');
+        appendMsg('assistant', '⚠️ Connection error. Please try again.');
+    }
+
+    document.getElementById('send-btn').disabled = false;
+    document.getElementById('chat-input').focus();
+}
+
+function sendQuick(text) {
+    document.getElementById('chat-input').value = text;
+    sendChat();
+}
+
+async function resetChat() {
+    try {
+        await fetch('/api/support/reset', { method: 'POST' });
+        const box = document.getElementById('chat-box');
+        box.innerHTML = '';
+        appendMsg('assistant',
+            'Welcome, Summoner! Conversation has been reset. How can I help you today?');
+        setStatus('support-status', '✅ Conversation reset.');
+    } catch (e) {
+        setStatus('support-status', '❌ Reset failed: ' + e.message, 'error');
+    }
+}
+
+// ── Research Assistant ───────────────────────────────────
+function fillResearch(text) {
+    document.getElementById('research-input').value = text;
+}
+
+async function runResearch() {
+    const query = document.getElementById('research-input').value.trim();
+    if (!query) {
+        setStatus('research-status', '⚠️ Please enter a research query.', 'error');
+        return;
+    }
+
+    const relevance = parseFloat(document.getElementById('relevance-slider').value);
+    const method = document.getElementById('method-select').value;
+    const fmt = document.getElementById('format-select').value;
+
+    setStatus('research-status',
+        '<span class="spinner"></span> Researching "' + query.substring(0, 50) +
+        '…" — this may take 1-2 minutes.', 'loading');
+    document.getElementById('research-btn').disabled = true;
+    document.getElementById('report-output').innerHTML =
+        '<div class="report-placeholder"><span class="spinner"></span> Searching ArXiv, Wikipedia, DuckDuckGo and synthesising…</div>';
+
+    try {
+        const res = await fetch('/api/research', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ query, relevance, method, format: fmt }),
+        });
+        const data = await res.json();
+
+        if (data.error) {
+            setStatus('research-status', '❌ ' + data.error, 'error');
+            document.getElementById('report-output').innerHTML =
+                '<div class="report-placeholder">❌ Research failed. Please try again.</div>';
+        } else {
+            setStatus('research-status', '✅ Research complete — report generated.');
+            renderReport(data.report, fmt);
+        }
+    } catch (e) {
+        setStatus('research-status', '❌ Network error: ' + e.message, 'error');
+    }
+
+    document.getElementById('research-btn').disabled = false;
+}
+
+function renderReport(report, fmt) {
+    const el = document.getElementById('report-output');
+    if (fmt === 'json') {
+        el.innerHTML = '<pre style="white-space:pre-wrap;color:var(--text-light);font-size:0.85rem">' +
+            escapeHtml(typeof report === 'string' ? report : JSON.stringify(JSON.parse(report), null, 2)) +
+            '</pre>';
+    } else {
+        // Simple markdown to HTML conversion
+        el.innerHTML = markdownToHtml(report);
+    }
+    el.scrollTop = 0;
+}
+
+function markdownToHtml(md) {
+    if (!md) return '';
+    let html = md
+        // Headers
+        .replace(/^### (.*$)/gm, '<h3>$1</h3>')
+        .replace(/^## (.*$)/gm, '<h2>$1</h2>')
+        .replace(/^# (.*$)/gm, '<h1>$1</h1>')
+        // Bold & italic
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(.*?)\*/g, '<em>$1</em>')
+        // Code
+        .replace(/`(.*?)`/g, '<code>$1</code>')
+        // Links
+        .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank">$1</a>')
+        // Blockquotes
+        .replace(/^> (.*$)/gm, '<blockquote>$1</blockquote>')
+        // Horizontal rules
+        .replace(/^---$/gm, '<hr>')
+        // Unordered lists
+        .replace(/^[\-\*] (.*$)/gm, '<li>$1</li>')
+        // Ordered lists
+        .replace(/^\d+\. (.*$)/gm, '<li>$1</li>')
+        // Paragraphs (double newline)
+        .replace(/\n\n/g, '</p><p>')
+        // Single newline
+        .replace(/\n/g, '<br>');
+
+    // Wrap consecutive <li> tags in <ul>
+    html = html.replace(/(<li>.*?<\/li>(\s*<br>)?)+/gs, match => {
+        return '<ul>' + match.replace(/<br>/g, '') + '</ul>';
+    });
+
+    return '<p>' + html + '</p>';
+}
+
+function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+}
+</script>
+
+</body>
+</html>

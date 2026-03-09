@@ -1,0 +1,206 @@
+==============================================================================
+CLOUDSYNC STORAGE — FREQUENTLY ASKED QUESTIONS
+Service Version: 4.1  |  Last Updated: January 2025
+==============================================================================
+
+GENERAL QUESTIONS
+-----------------
+
+Q: What is CloudSync Storage?
+A: CloudSync Storage is TechCorp's cloud storage and file synchronization
+service. It allows you to securely store, access, and share your files from
+any device — desktop, laptop, tablet, or smartphone. All files are encrypted
+at rest and in transit using AES-256 encryption.
+
+Q: What platforms does CloudSync support?
+A: CloudSync is available on Windows 10/11, macOS 12+, Linux (Ubuntu, Fedora,
+Arch), iOS 15+, Android 12+, and web browsers (Chrome, Firefox, Safari, Edge).
+We also offer a command-line interface (CLI) for advanced users.
+
+Q: How much storage do I get with each plan?
+A: CloudSync offers four plans:
+  - Free Plan: 5 GB storage, 1 GB max file size, basic sharing
+  - Personal Plan ($4.99/month): 100 GB storage, 5 GB max file size, version history
+  - Professional Plan ($12.99/month): 1 TB storage, 10 GB max file size, priority support
+  - Enterprise Plan ($29.99/user/month): Unlimited storage, 50 GB max file size,
+    admin console, SSO, compliance features, dedicated support
+
+
+ACCOUNT MANAGEMENT
+------------------
+
+Q: How do I create a CloudSync account?
+A: Visit cloudsync.techcorp.com/signup, enter your email address and choose a
+password, verify your email, and your account is ready. You can also sign up
+using Google, Apple, or Microsoft SSO.
+
+Q: How do I upgrade my plan?
+A: Log in to your CloudSync account, go to Settings > Subscription > Change Plan.
+Select your desired plan and enter payment details. The upgrade takes effect
+immediately, and you'll be billed pro-rata for the remainder of the billing cycle.
+
+Q: How do I cancel my subscription?
+A: Go to Settings > Subscription > Cancel Plan. You'll retain access until the
+end of your current billing period. Your files will be preserved for 30 days
+after cancellation. After 30 days, files exceeding the Free Plan limit may be
+deleted. We recommend downloading your files before cancellation.
+
+Q: Can I get a refund?
+A: CloudSync offers a 14-day money-back guarantee for new subscriptions. After
+14 days, refunds are handled on a case-by-case basis. Contact billing support
+at billing@techcorp.com or call 1-800-TECHCORP.
+
+Q: How do I change my email address?
+A: Go to Settings > Account > Email. Enter your new email address and verify it
+via the confirmation link sent to the new address. Your old email will remain
+active for 7 days as a backup.
+
+
+FILE MANAGEMENT
+---------------
+
+Q: What file types can I store?
+A: CloudSync supports all file types, including documents (PDF, DOCX, XLSX),
+images (JPEG, PNG, RAW, HEIC), videos (MP4, MOV, AVI), audio (MP3, WAV, FLAC),
+archives (ZIP, RAR, 7Z), and any other file format. There are no format
+restrictions.
+
+Q: How do I upload files?
+A: There are several methods:
+  1. Drag and drop files into the CloudSync desktop app or web interface.
+  2. Use the "Upload" button in the web interface to browse and select files.
+  3. Save files directly to your CloudSync folder on desktop (auto-syncs).
+  4. Use the mobile app to upload photos, videos, and documents.
+  5. Use the CLI: `cloudsync upload <file_path> <destination>`.
+
+Q: How does file syncing work?
+A: When you install the CloudSync desktop app, it creates a sync folder on your
+computer. Any file placed in this folder is automatically uploaded to the cloud
+and synced across all your linked devices. Changes made on one device are
+reflected on all others within seconds (depending on file size and internet speed).
+
+Q: Does CloudSync support version history?
+A: Yes. All paid plans include version history:
+  - Personal Plan: 30-day version history
+  - Professional Plan: 180-day version history
+  - Enterprise Plan: Unlimited version history
+  You can restore previous versions from the file's context menu > "Version History."
+
+Q: What happens if I accidentally delete a file?
+A: Deleted files are moved to the Trash folder and retained for:
+  - Free Plan: 7 days
+  - Personal Plan: 30 days
+  - Professional & Enterprise Plans: 90 days
+  After the retention period, files are permanently deleted and cannot be recovered.
+
+
+SHARING AND COLLABORATION
+--------------------------
+
+Q: How do I share files or folders?
+A: Right-click the file/folder > "Share" or use the Share button in the toolbar.
+You can share via:
+  - Email invitation: Enter recipient's email, set permissions (view, edit, comment)
+  - Shareable link: Generate a link with customizable access settings
+  - Team workspaces: Add files to shared team folders
+
+Q: Can I set permissions on shared files?
+A: Yes. Available permissions include:
+  - Viewer: Can view and download, cannot edit
+  - Commenter: Can view, download, and add comments
+  - Editor: Full read/write access
+  - Admin (Enterprise only): Can manage permissions and delete
+
+Q: Can I password-protect shared links?
+A: Yes. When generating a shareable link, toggle "Password Protection" and set
+a password. You can also set an expiration date for the link (1 day to 1 year,
+or no expiration).
+
+Q: Is there a file size limit for sharing?
+A: Shared files follow the same size limits as your plan. Recipients can download
+files of any size without needing a CloudSync account. For files over 2 GB, we
+recommend using the CloudSync Transfer feature (available on Professional and
+Enterprise plans).
+
+
+SECURITY AND PRIVACY
+---------------------
+
+Q: How is my data secured?
+A: CloudSync employs multiple layers of security:
+  - AES-256 encryption at rest
+  - TLS 1.3 encryption in transit
+  - Zero-knowledge encryption option (Enterprise plan)
+  - Two-factor authentication (2FA) via authenticator app or SMS
+  - SOC 2 Type II and ISO 27001 certified data centers
+  - GDPR and CCPA compliant
+
+Q: Where is my data stored?
+A: CloudSync operates data centers in:
+  - United States (Virginia, Oregon)
+  - European Union (Frankfurt, Amsterdam)
+  - Asia-Pacific (Singapore, Tokyo)
+  Enterprise customers can choose their preferred data region.
+
+Q: Does TechCorp access my files?
+A: No. TechCorp employees do not access your files unless required by law
+(with a valid legal order) or explicitly authorized by you for support purposes.
+With zero-knowledge encryption enabled, even TechCorp cannot read your files.
+
+
+BILLING AND PRICING
+--------------------
+
+Q: What payment methods are accepted?
+A: We accept Visa, MasterCard, American Express, Discover, PayPal, and bank
+transfers (Enterprise plans only). Cryptocurrency payments are not supported.
+
+Q: Is there an annual billing discount?
+A: Yes. Annual billing saves you 20% compared to monthly billing:
+  - Personal Annual: $47.88/year (saves $12)
+  - Professional Annual: $124.68/year (saves $31)
+  - Enterprise Annual: Custom pricing, contact sales@techcorp.com
+
+Q: Will I be charged automatically?
+A: Yes. Subscriptions auto-renew at the end of each billing cycle. You'll receive
+an email reminder 7 days before renewal. You can disable auto-renewal in
+Settings > Subscription > Auto-Renewal.
+
+
+TROUBLESHOOTING
+---------------
+
+Q: CloudSync is not syncing my files. What should I do?
+A: Try these steps:
+  1. Check your internet connection.
+  2. Ensure the CloudSync desktop app is running (check system tray/menu bar).
+  3. Verify you have sufficient storage space on both your device and cloud account.
+  4. Restart the CloudSync app.
+  5. Check if specific files are too large for your plan's file size limit.
+  6. Look for sync error icons next to files and click for details.
+  7. If the issue persists, go to Settings > Support > Generate Diagnostic Report
+     and contact support.
+
+Q: I'm getting a "Storage Full" error. What do I do?
+A: You've reached your plan's storage limit. Options:
+  1. Delete unnecessary files or empty the Trash folder.
+  2. Upgrade to a higher-tier plan (Settings > Subscription).
+  3. Use CloudSync's storage analysis tool (Settings > Storage > Analyze) to
+     identify large files and duplicates.
+
+Q: My shared link isn't working for the recipient.
+A: Check the following:
+  1. Ensure the link hasn't expired.
+  2. Verify the password (if password-protected) was shared correctly.
+  3. Check if the file/folder still exists in your account.
+  4. Ensure the recipient's email is authorized (if using email-restricted sharing).
+  5. Try generating a new share link.
+
+
+CONTACT SUPPORT
+----------------
+- Email: support@techcorp.com
+- Phone: 1-800-TECHCORP (1-800-832-4267)
+- Live Chat: Available at cloudsync.techcorp.com/support
+- Support Hours: Monday–Friday, 8 AM – 8 PM EST; Saturday, 9 AM – 5 PM EST
+- Enterprise Support: 24/7 dedicated support via enterprise@techcorp.com

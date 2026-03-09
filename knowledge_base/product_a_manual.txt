@@ -1,0 +1,197 @@
+==============================================================================
+SMARTHOME HUB PRO — COMPLETE USER MANUAL
+Model: SH-HUB-PRO-2024  |  Firmware: v3.2.1
+==============================================================================
+
+1. PRODUCT OVERVIEW
+-------------------
+The SmartHome Hub Pro is TechCorp's flagship smart home controller designed to
+unify all your connected devices under one centralized platform. It supports
+WiFi 6, Bluetooth 5.2, Zigbee 3.0, and Z-Wave Plus protocols, making it
+compatible with over 10,000 smart devices from 200+ brands.
+
+Key Features:
+- Voice assistant integration (Alexa, Google Home, Apple HomeKit)
+- Quad-Core ARM Cortex-A55 processor for lightning-fast automation
+- 2GB RAM and 16GB onboard storage
+- 7-inch touchscreen display with customizable dashboard
+- Energy monitoring and consumption reports
+- Scene and routine automation engine
+- Remote access via TechCorp mobile app (iOS & Android)
+
+
+2. PACKAGE CONTENTS
+-------------------
+- SmartHome Hub Pro unit
+- USB-C power adapter (5V/2A)
+- Quick Start Guide
+- Ethernet cable (1m CAT6)
+- Wall mount bracket and screws
+- Warranty card (2-year limited warranty)
+
+
+3. INITIAL SETUP
+----------------
+Step 1: Unbox the Hub and place it on a flat surface near your WiFi router.
+Step 2: Connect the USB-C power adapter to the Hub and plug into a wall outlet.
+Step 3: Wait for the LED ring to pulse blue, indicating boot-up (approximately 45 seconds).
+Step 4: On the touchscreen, select your language and region.
+Step 5: Connect to your WiFi network by selecting your SSID and entering credentials.
+Step 6: Download the TechCorp Home app from App Store or Google Play.
+Step 7: Open the app and tap "Add New Device" > "SmartHome Hub Pro."
+Step 8: Follow the in-app pairing wizard to link your Hub to your TechCorp account.
+Step 9: The Hub will automatically check for firmware updates and install them.
+Step 10: Setup is complete. You can now start adding smart devices.
+
+
+4. WIFI CONFIGURATION
+---------------------
+The SmartHome Hub Pro supports both 2.4 GHz and 5 GHz WiFi bands.
+
+To connect to WiFi:
+1. Go to Settings > Network > WiFi on the touchscreen.
+2. Select your network from the available list.
+3. Enter your WiFi password.
+4. Tap "Connect" and wait for confirmation.
+
+If the Hub cannot find your network:
+- Ensure your router is broadcasting its SSID (not hidden).
+- Move the Hub closer to the router.
+- Restart your router and try again.
+- Check that your router firmware is up to date.
+- Try connecting to the 2.4 GHz band if the 5 GHz signal is weak.
+
+For enterprise networks with WPA2-Enterprise:
+1. Go to Settings > Network > WiFi > Advanced.
+2. Select "WPA2-Enterprise" as the security type.
+3. Enter your username, password, and certificate if required.
+
+
+5. ADDING SMART DEVICES
+------------------------
+The Hub supports three device discovery methods:
+
+Automatic Discovery:
+1. Put your smart device into pairing mode (refer to device manual).
+2. Go to Devices > Add Device on the Hub.
+3. The Hub will scan for nearby devices using all supported protocols.
+4. Select the discovered device and follow on-screen instructions.
+
+Manual Addition:
+1. Go to Devices > Add Device > Manual.
+2. Select the device brand and model.
+3. Enter the device's MAC address or serial number.
+4. Follow the protocol-specific pairing steps.
+
+QR Code Pairing:
+1. Go to Devices > Add Device > Scan QR Code.
+2. Point the Hub's camera at the device's QR code.
+3. The Hub will automatically configure the connection.
+
+Supported Protocols:
+- WiFi 6 (802.11ax): For smart cameras, speakers, displays
+- Bluetooth 5.2: For sensors, locks, wearables
+- Zigbee 3.0: For lights, switches, motion sensors
+- Z-Wave Plus: For thermostats, door locks, garage doors
+
+
+6. CREATING AUTOMATIONS AND SCENES
+-----------------------------------
+Scenes allow you to control multiple devices with a single command.
+
+Creating a Scene:
+1. Go to Automations > Scenes > Create New.
+2. Name your scene (e.g., "Good Morning," "Movie Night").
+3. Add devices and set their desired states (on/off, brightness, color, etc.).
+4. Save the scene.
+
+Creating an Automation Rule:
+1. Go to Automations > Rules > Create New.
+2. Set a trigger: time-based, device state change, location-based, or voice command.
+3. Set conditions (optional): only run if certain criteria are met.
+4. Set actions: which devices to control and how.
+5. Save and enable the rule.
+
+Example Automations:
+- "Sunset Routine": Turn on porch lights at sunset, dim living room to 40%.
+- "Away Mode": When no phone is detected at home, lock doors, turn off lights, arm security.
+- "Morning Brew": Start the smart coffee maker at 6:30 AM on weekdays.
+
+
+7. ENERGY MONITORING
+--------------------
+The Hub tracks energy consumption for all connected smart devices.
+
+Viewing Energy Data:
+1. Go to Dashboard > Energy.
+2. View real-time power consumption per device.
+3. Access historical data (daily, weekly, monthly reports).
+4. Set energy budgets and receive alerts when thresholds are exceeded.
+
+Energy Saving Tips:
+- Use automation rules to turn off devices when not in use.
+- Schedule heating/cooling based on occupancy.
+- Monitor standby power consumption and eliminate energy vampires.
+
+
+8. TROUBLESHOOTING — SMARTHOME HUB PRO
+---------------------------------------
+Issue: Hub won't turn on.
+Solution: Verify the USB-C cable is firmly connected. Try a different power adapter
+(must be 5V/2A or higher). Check the outlet with another device.
+
+Issue: Hub is not connecting to WiFi.
+Solution: Restart both the Hub and your router. Ensure you're entering the correct
+WiFi password. Move the Hub closer to the router. Check if MAC filtering is
+enabled on your router and whitelist the Hub's MAC address (found in Settings >
+About > Network).
+
+Issue: Devices are not being discovered.
+Solution: Ensure the device is in pairing mode. Check that the correct protocol is
+enabled on the Hub (Settings > Protocols). Reset the device and try again.
+Verify the device is compatible with the Hub.
+
+Issue: Automations are not triggering.
+Solution: Check that the automation rule is enabled. Verify trigger conditions are
+met. Ensure all devices in the automation are online and responsive. Check the
+automation log for error messages (Automations > Log).
+
+Issue: Touchscreen is unresponsive.
+Solution: Perform a soft restart by holding the power button for 10 seconds.
+If the issue persists, perform a factory reset by holding the power + volume
+buttons for 15 seconds. Note: Factory reset will erase all settings.
+
+Issue: Firmware update failed.
+Solution: Ensure stable internet connection. Check that the Hub has at least 50%
+storage available (Settings > Storage). Try updating via Ethernet cable for a
+more stable connection. Contact TechCorp support if the issue persists.
+
+
+9. TECHNICAL SPECIFICATIONS
+---------------------------
+Model Number: SH-HUB-PRO-2024
+Processor: Quad-Core ARM Cortex-A55, 1.8 GHz
+RAM: 2 GB LPDDR4
+Storage: 16 GB eMMC
+Display: 7-inch IPS LCD, 1024x600, capacitive touch
+Wireless: WiFi 6 (802.11ax), Bluetooth 5.2, Zigbee 3.0, Z-Wave Plus
+Ethernet: 10/100/1000 Mbps RJ45
+Power: USB-C, 5V/2A (adapter included)
+Dimensions: 120 mm x 120 mm x 35 mm
+Weight: 285 g
+Operating Temperature: 0°C to 40°C
+Warranty: 2-year limited warranty
+Price: $149.99
+
+
+10. WARRANTY AND SUPPORT
+-------------------------
+TechCorp provides a 2-year limited warranty covering manufacturing defects.
+The warranty does not cover physical damage, water damage, or unauthorized
+modifications.
+
+For support:
+- Email: support@techcorp.com
+- Phone: 1-800-TECHCORP (1-800-832-4267)
+- Live Chat: Available on techcorp.com/support
+- Hours: Monday–Friday, 8 AM – 8 PM EST; Saturday, 9 AM – 5 PM EST
