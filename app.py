@@ -53,7 +53,7 @@ def get_support_agent() -> CustomerSupportAgent:
 
 
 def get_research_assistant(
-    relevance: float = 0.3,
+    relevance: float = 0.2,
     method: str = "map_reduce",
     output_format: str = "markdown",
 ) -> ResearchAssistant:
@@ -142,7 +142,7 @@ def research():
     """Run a research query and return the generated report."""
     data = request.get_json(force=True)
     query = data.get("query", "").strip()
-    relevance = float(data.get("relevance", 0.3))
+    relevance = float(data.get("relevance", 0.2))
     method = data.get("method", "map_reduce")
     output_format = data.get("format", "markdown")
 

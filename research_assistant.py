@@ -99,7 +99,7 @@ class ReportConfig:
     include_limitations: bool = True
     include_citations: bool = True
     synthesis_method: SynthesisMethod = SynthesisMethod.MAP_REDUCE
-    relevance_threshold: float = 0.3
+    relevance_threshold: float = 0.2
     max_sources_per_query: int = 5
     output_format: str = "markdown"
 
@@ -302,7 +302,7 @@ class RelevanceFilter:
         threshold: Minimum cosine similarity (0–1) to keep a result.
     """
 
-    def __init__(self, threshold: float = 0.3):
+    def __init__(self, threshold: float = 0.2):
         self.threshold = threshold
         self.embeddings = HuggingFaceEmbeddings(
             model_name="sentence-transformers/all-MiniLM-L6-v2",
